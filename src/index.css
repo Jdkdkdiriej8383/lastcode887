@@ -123,17 +123,24 @@ h2 { font-size: 28px; }
 /* Layout helpers */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 20px;
 }
 
 .section {
-  padding: 96px 0;
+  padding: 70px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Zero-gap module cells stitched into a single ruled panel */
+.module {
+  border: 1px solid var(--hairline);
+  border-radius: 0;
 }
 
 .section-header {
-  margin-bottom: 64px;
+  margin-bottom: 40px;
   text-align: left;
 }
 

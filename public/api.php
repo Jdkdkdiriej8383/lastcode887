@@ -10,6 +10,10 @@ const MESSAGES_FILE = __DIR__ . '/messages.json';
 // На сервере opencode-box: /home/admin/web/mrjdk.ru/subdomains
 const SUBDOMAINS_BASE = getenv('SUBDOMAINS_BASE') ?: '/home/admin/web/mrjdk.ru/subdomains';
 
+// Telegram уведомление о новой заявке
+const TELEGRAM_BOT_TOKEN = '9163019615:AAExUf_CVWr43dkpUf2l9bJECPAFfSZF8oI';
+const TELEGRAM_CHAT_ID = '1965081517';
+
 function json(array $data, int $code = 200): void {
     http_response_code($code);
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -39,6 +43,30 @@ function writeProjects(array $projects): void {
     $tmp = PROJECTS_FILE . '.tmp';
     file_put_contents($tmp, json_encode($projects, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
     rename($tmp, PROJECTS_FILE);
+}
+
+function sendTelegram(array $record): void {
+    $text = "Новая заявка с сайта mrjdk.ru\n\n"
+        . "Имя: " . ($record['name'] ?? '') . "\n"
+        . "Telegram: " . ($record['telegram'] ?? '') . "\n"
+        . "Сообщение: " . ($record['message'] ?? '') . "\n";
+    $url = "https://api.telegram.org/bot" . TELEGRAM_BOT_TOKEN . "/sendMessage";
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode([
+            'chat_id' => TELEGRAM_CHAT_ID,
+            'text' => $text,
+            'disable_web_page_preview' => true,
+        ]),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 5,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_SSL_VERIFYPEER => false,
+    ]);
+    curl_exec($ch);
+    curl_close($ch);
 }
 
 function actionList(): void {
@@ -173,6 +201,9 @@ function actionContact(): void {
     $tmp = MESSAGES_FILE . '.tmp';
     file_put_contents($tmp, json_encode($msgs, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
     rename($tmp, MESSAGES_FILE);
+
+    sendTelegram($record);
+
     json(['ok' => true]);
 }
 
