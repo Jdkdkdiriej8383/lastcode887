@@ -8,7 +8,7 @@ const ADMIN_SECRET = 'ADMIN_SECRET';
 const PROJECTS_FILE = __DIR__ . '/projects.json';
 const MESSAGES_FILE = __DIR__ . '/messages.json';
 // На сервере opencode-box: /home/admin/web/mrjdk.ru/subdomains
-const SUBDOMAINS_BASE = getenv('SUBDOMAINS_BASE') ?: '/home/admin/web/mrjdk.ru/subdomains';
+$SUBDOMAINS_BASE = getenv('SUBDOMAINS_BASE') ?: '/home/admin/web/mrjdk.ru/subdomains';
 
 // Telegram уведомление о новой заявке
 const TELEGRAM_BOT_TOKEN = '9163019615:AAExUf_CVWr43dkpUf2l9bJECPAFfSZF8oI';
@@ -114,7 +114,7 @@ function actionUpload(): void {
         json(['ok' => false, 'error' => 'ZIP-архив не загружен'], 400);
     }
 
-    $targetDir = SUBDOMAINS_BASE . '/' . $subdomain;
+    $targetDir = $SUBDOMAINS_BASE . '/' . $subdomain;
     if (is_dir($targetDir)) {
         json(['ok' => false, 'error' => 'Поддомен уже существует'], 409);
     }
@@ -173,7 +173,7 @@ function actionDelete(): void {
     if (!preg_match('/^[a-z0-9-]+$/', $subdomain)) {
         json(['ok' => false, 'error' => 'Неверное имя поддомена'], 400);
     }
-    $dir = SUBDOMAINS_BASE . '/' . $subdomain;
+    $dir = $SUBDOMAINS_BASE . '/' . $subdomain;
     if (is_dir($dir)) {
         array_map('unlink', glob($dir . '/*.*'));
         @rmdir($dir);
