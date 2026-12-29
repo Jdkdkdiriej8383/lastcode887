@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400&family=Inter:wght@400&family=Roboto+Mono:wght@400&family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Canvas */
+  --canvas: #0e0e0e;
+  --panel-1: #101010;
+  --panel-2: #131313;
+  --panel-3: #161616;
+  --footer: #191919;
+  --hairline: #202020;
+
+  /* Text */
+  --text: #ffffff;
+  --text-secondary: #878787;
+  --text-muted: #565656;
+
+  /* Accents */
+  --accent-green: #85ed75;
+  --acid-yellow: #e3ff50;
+  --acid-black: #000000;
+
+  /* Fonts */
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Roboto Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --transition: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 36px; }
+h2 { font-size: 28px; }
+
+/* Mono utility: 12px uppercase for buttons, tabs, tags, meta, commands */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 400;
+}
+
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+
+/* Hairline panel */
+.panel {
+  position: relative;
+  background: var(--panel-1);
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+}
+
+.panel-2 { background: var(--panel-2); }
+.panel-3 { background: var(--panel-3); }
+
+.hairline {
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+}
+
+.hairline-y {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Layout helpers */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.section-header {
+  margin-bottom: 64px;
+  text-align: left;
+}
+
+.section-header .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+/* Acid yellow highlighted block */
+.acid-block {
+  background: var(--acid-yellow);
+  color: var(--acid-black);
+  border-radius: 0;
+}
+
+.acid-block .mono { color: var(--acid-black); }
+
+/* Focus */
+:focus-visible {
+  outline: 1px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.enter {
+  animation: fadeIn var(--transition) both;
+}

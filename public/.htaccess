@@ -1,0 +1,14 @@
+Options -Indexes
+
+# Защита метаданных и сообщений от прямого доступа
+<FilesMatch "(projects\.json|messages\.json)(\.tmp)?$">
+    Require all denied
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Запрет выполнения скриптов внутри поддоменов через основной домен (опционально)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^subdomains/ - [F,L]
+</IfModule>
