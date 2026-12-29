@@ -25,20 +25,19 @@ const Page: React.FC = () => {
   return <Comp />
 }
 
-export const AppInner: React.FC = () => {
-  return (
-    <>
-      <Header />
-      <main className="pt-[64px] min-h-[calc(100vh-64px)]">
-        <Page />
-      </main>
-      <Footer />
-    </>
-  )
-}
+export const AppInner: React.FC = () => (
+  <>
+    <Header />
+    <main className="pt-[64px] min-h-[calc(100vh-64px)]">
+      <Page />
+    </main>
+    <Footer />
+  </>
+)
 
-export default function App() {
-  const { setAdminOpen, adminAuthed, setAdminAuthed } = useAdmin()
+// Lives inside AdminProvider so useAdmin() has context.
+export const AdminShell: React.FC = () => {
+  const { adminAuthed, setAdminAuthed, setAdminOpen } = useAdmin()
 
   // Secret shortcut: Ctrl + Shift + A opens the admin entry.
   ;(() => {
@@ -50,24 +49,30 @@ export default function App() {
   })()
 
   return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<AppInner />} />
+        <Route path="/about" element={<AppInner />} />
+        <Route path="/portfolio" element={<AppInner />} />
+        <Route path="/gifts" element={<AppInner />} />
+        <Route path="/contacts" element={<AppInner />} />
+        <Route
+          path="/admin"
+          element={
+            <>
+              {adminAuthed ? <Admin /> : <AdminLogin setAdminAuthed={setAdminAuthed} />}
+            </>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+export default function App() {
+  return (
     <AdminProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<AppInner />} />
-          <Route path="/about" element={<AppInner />} />
-          <Route path="/portfolio" element={<AppInner />} />
-          <Route path="/gifts" element={<AppInner />} />
-          <Route path="/contacts" element={<AppInner />} />
-          <Route
-            path="/admin"
-            element={
-              <>
-                {adminAuthed ? <Admin /> : <AdminLogin setAdminAuthed={setAdminAuthed} />}
-              </>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
+      <AdminShell />
     </AdminProvider>
   )
 }
